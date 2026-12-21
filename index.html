@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>MEIN ENNSTAL — 3D-Gemeinde- &amp; Lebenssimulation im Browser</title>
+  <meta name="description" content="Mein Ennstal (Version 31) — ein privates Spaßprojekt von Thomas Fröschl: 3D-Gemeinde- und Lebenssimulation für Admont, Hall und alle 29 Gemeinden im Bezirk Liezen. 100 % lokal &amp; offline in WebGL 2.">
+  <link rel="canonical" href="https://hugostiglitz7.github.io/mein-ennstal-site/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MEIN ENNSTAL">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:title" content="MEIN ENNSTAL — 3D-Gemeinde- &amp; Lebenssimulation im Browser">
+  <meta property="og:description" content="Spaßprojekt Version 31: Mit Puch Maxi S oder VW Golf II durch Admont, Hall und alle 29 Gemeinden im Bezirk Liezen — 100 % lokal &amp; offline in WebGL 2.">
+  <meta property="og:url" content="https://hugostiglitz7.github.io/mein-ennstal-site/">
+  <meta property="og:image" content="https://hugostiglitz7.github.io/mein-ennstal-site/assets/og-image.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mein Ennstal — Stift Admont &amp; Ennstal-Panorama in Version 31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Hugo_Stiglitz_7">
+  <meta name="twitter:title" content="MEIN ENNSTAL — 3D-Gemeinde- &amp; Lebenssimulation im Browser">
+  <meta name="twitter:description" content="Spaßprojekt Version 31: Admont, Hall &amp; alle 29 Gemeinden im Bezirk Liezen — 100 % lokal &amp; offline in WebGL 2.">
+  <meta name="twitter:image" content="https://hugostiglitz7.github.io/mein-ennstal-site/assets/og-image.jpg?v=1">
+  <meta name="twitter:image:alt" content="Mein Ennstal — Stift Admont &amp; Ennstal-Panorama in Version 31">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var qLang = new URLSearchParams(location.search).get("lang");
+      var savedLang = localStorage.getItem("ennstal-lang");
+      var earlyLang = qLang === "en" || qLang === "de" ? qLang : (savedLang === "en" ? "en" : "de");
+      document.documentElement.setAttribute("data-lang", earlyLang);
+      document.documentElement.lang = earlyLang;
+      if (qLang === "en" || qLang === "de") localStorage.setItem("ennstal-lang", qLang);
+    } catch (e) {
+      document.documentElement.setAttribute("data-lang", "de");
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Zum Inhalt springen</a>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="MEIN ENNSTAL">
+        <span>MEIN <span class="brand-italic">ENNSTAL</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Bereiche">
+        <a href="#ueberblick" data-i18n="nav-overview">Überblick</a>
+        <a href="#spielarten" data-i18n="nav-modes">Spielarten</a>
+        <a href="#erleben" data-i18n="nav-explore">Erleben</a>
+        <a href="#galerie" data-i18n="nav-gallery">Galerie</a>
+        <a href="#quellen" data-i18n="nav-credits">Quellen</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Sprache">
+          <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="nav-version">V31</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-sky" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="kicker" data-i18n="hero-kicker">SPAßPROJEKT · VERSION 31 · ADMONT &amp; BEZIRK LIEZEN</p>
+        <h1 id="hero-title">
+          <span class="mark">
+            <span class="wordmark-text">MEIN <em>ENNSTAL</em></span>
+            <span class="sheen" aria-hidden="true"></span>
+          </span>
+          <span class="tagline" data-i18n="hero-tagline">3D-Gemeinde- &amp; Lebenssimulation im Browser</span>
+        </h1>
+        <p class="promise" data-i18n="hero-promise">100 % lokal. 100 % offline. Auf Basis echter steirischer Geodaten.</p>
+        <p class="rotator" aria-live="polite">
+          <span class="line is-active" data-i18n="rot-1">29 Gemeinden im Bezirk Liezen · 39 begehbare Ausschnitte</span>
+          <span class="line" data-i18n="rot-2">Mit Puch Maxi S oder VW Golf II Pasadena durchs Ennstal</span>
+          <span class="line" data-i18n="rot-3">Stift Admont, Traube, Feuerwehr Hall &amp; Winterdienst in WebGL 2</span>
+          <span class="line" data-i18n="rot-4">Kein Server, kein Abo — einfach lokal im Browser öffnen</span>
+        </p>
+
+        <ul class="stats">
+          <li>
+            <span class="stat-val">29</span>
+            <span class="stat-lbl" data-i18n="stat-1">Gemeinden im Bezirk Liezen</span>
+          </li>
+          <li>
+            <span class="stat-val">39</span>
+            <span class="stat-lbl" data-i18n="stat-2">Begehbare Ausschnitte</span>
+          </li>
+          <li>
+            <span class="stat-val">24,7 km</span>
+            <span class="stat-lbl" data-i18n="stat-3">Überlandfahrt (B 146 / B 320)</span>
+          </li>
+          <li>
+            <span class="stat-val">100 %</span>
+            <span class="stat-lbl" data-i18n="stat-4">Lokal &amp; offline (WebGL 2)</span>
+          </li>
+        </ul>
+
+        <figure class="hero-frame">
+          <button type="button" data-shot-index="3" aria-label="Stift Admont &amp; Ennstal-Panorama vergrößern">
+            <img src="assets/screenshots/04-stift-und-ennstal.jpg" alt="Stift Admont und Ennstal-Panorama in Mein Ennstal Version 31" width="1600" height="900">
+          </button>
+          <figcaption>
+            <span data-i18n="hero-fig">Stift Admont &amp; Ennstal-Panorama — Version 31 in Chromium (UI ausgeblendet)</span>
+            <span data-i18n="hero-zoom">Klicken zum Vergrößern</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="ueberblick" aria-labelledby="ov-title">
+      <div class="wrap">
+        <p class="kicker reveal" data-i18n="ov-kicker">Das Projekt</p>
+        <h2 class="reveal" id="ov-title" data-i18n="ov-title">Admont, Hall und das ganze Ennstal — direkt im Browser.</h2>
+        <p class="lede reveal" data-i18n="ov-lede-1">Mein Ennstal ist ein privates Spaßprojekt von Thomas Fröschl (Ennstal / Liezen, Österreich). Die erste Runde beginnt im Juni 2026 in Admont und Hall und spannt den Bogen über alle 29 Gemeinden im Bezirk Liezen.</p>
+        <p class="lede reveal" data-i18n="ov-lede-2">Die komplette 3D-Welt läuft lokal in einem aktuellen Browser mit WebGL 2 — ohne Internetverbindung, ohne lokalen Server und ohne Cloud-Konto. Gelände, Straßen, Gebäude und Flächen basieren auf echten offenen Geodaten aus der Steiermark.</p>
+      </div>
+    </section>
+
+    <section class="block" id="spielarten" aria-labelledby="modes-title">
+      <div class="wrap">
+        <p class="kicker reveal" data-i18n="modes-kicker">Zwei getrennte Spielarten</p>
+        <h2 class="reveal" id="modes-title" data-i18n="modes-title">Als Bürger leben — oder die Gemeinde leiten.</h2>
+        <p class="copy reveal" data-i18n="modes-copy">Version 31 trennt Lebenssimulation und Gemeindeverwaltung in zwei eigenständige Partien mit getrennten Spielständen, zwischen denen du jederzeit wechseln kannst.</p>
+
+        <div class="cards">
+          <article class="card reveal">
+            <p class="card-tag" data-i18n="m1-tag">Spielart 01 · Bürger</p>
+            <h3 data-i18n="m1-title">Mein Leben</h3>
+            <p class="card-lead" data-i18n="m1-lead">Du gestaltest deine eigene erwachsene Figur und wachst am Montagmorgen in deiner Wohnung in Süd-Hall auf — ohne Verwaltungsrechte, mitten im Ennstaler Alltag.</p>
+            <ul>
+              <li data-i18n="m1-b1"><strong>Kleidung &amp; Friseur:</strong> Outfits vor dem Kauf im Spiegel anprobieren bei <strong>NKD Hall 473</strong> oder <strong>Carla Admont</strong> und neue Frisuren in der <strong>Haarschmiede</strong> holen.</li>
+              <li data-i18n="m1-b2"><strong>Erstes Fahrzeug:</strong> Wähle ein <strong>Puch Maxi S</strong> oder einen <strong>VW Golf II Pasadena</strong> — inkl. Versicherung, Zulassung bei der GRAWE, Wunschnummer, Tanken, Reifenwechsel und Werkstatt.</li>
+              <li data-i18n="m1-b3"><strong>Arbeit &amp; Überlandfahrt:</strong> Vorstellungsgespräche, Schichten in Betrieben, Girokonto und geführte <strong>24,7-km-Überlandfahrt</strong> auf B 146 und B 320.</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <p class="card-tag" data-i18n="m2-tag">Spielart 02 · Bürgermeister</p>
+            <h3 data-i18n="m2-title">Freies Spiel &amp; Bürgermeistermodus</h3>
+            <p class="card-lead" data-i18n="m2-lead">Übernimm die Gemeindeverwaltung im Gemeindeamt, besuche alle 39 begehbaren Ausschnitte frei und gestalte das Ortsleben.</p>
+            <ul>
+              <li data-i18n="m2-b1"><strong>Gemeindeamt:</strong> Gemeindehaushalt, Wohnungen, Steuern sowie laufende Bürgerpost und Anliegen bearbeiten.</li>
+              <li data-i18n="m2-b2"><strong>Feste &amp; Brauchtum:</strong> Veranstaltungen wie <strong>Kirtag</strong>, <strong>Bierzelt</strong> und den <strong>Adventmarkt</strong> im Dezember erleben.</li>
+              <li data-i18n="m2-b3"><strong>Weiterarbeit:</strong> Der eigene Modus-Name „Bürgermeister“, eine neue Bedienleiste und sichtbare Bauphasen stehen als nächste Ausbauschritte im Entwicklungsplan.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="erleben" aria-labelledby="exp-title">
+      <div class="wrap">
+        <p class="kicker reveal" data-i18n="exp-kicker">Orte &amp; Atmosphäre</p>
+        <h2 class="reveal" id="exp-title" data-i18n="exp-title">Vertraute Plätze, echte Jahreszeiten, lebendiger Alltag.</h2>
+        <p class="copy reveal" data-i18n="exp-copy">Vom Sommerkaffee im Gastgarten bis zur Schneepflug-Tour um Mitternacht — Admont und Hall stecken voller lokaler Details.</p>
+
+        <ul class="rows">
+          <li class="reveal">
+            <h3 data-i18n="r1-t">Stift Admont &amp; Stiftskirche</h3>
+            <p data-i18n="r1-p">Begehbare Stiftskirche mit Stammelkrippe, weitläufiger Stiftsgarten sowie Christbaum und Lichtprojektion („Gesegnete Weihnachten“) im Advent.</p>
+          </li>
+          <li class="reveal">
+            <h3 data-i18n="r2-t">Hotel Café die Traube &amp; Ortskern</h3>
+            <p data-i18n="r2-p">Gastgarten unter roten Schirmen mit eigenen Gesichtern, Blick auf Rathaus, Park Gesäuse und Sparkasse — bei Schnee tragen Passanten Schals und gestrickte Hauben.</p>
+          </li>
+          <li class="reveal">
+            <h3 data-i18n="r3-t">Hall, Ennsbrücke &amp; Schloss Röthelstein</h3>
+            <p data-i18n="r3-p">Über die Ennsbrücke Richtung Gesäuse, einkaufen in Hall 473 (NKD &amp; Friseur), vorbei am herbstlichen Schloss Röthelstein oder auf die Bichlbacher Rodelbahn.</p>
+          </li>
+          <li class="reveal">
+            <h3 data-i18n="r4-t">Feuerwehr Hall &amp; Einsätze</h3>
+            <p data-i18n="r4-p">Ausgearbeitetes Rüsthaus in Hall mit beweglichen Glas-Hallentoren und aktiven Einsatzfahrten von Feuerwehr, Rettung und Polizei.</p>
+          </li>
+          <li class="reveal">
+            <h3 data-i18n="r5-t">Winterdienst &amp; Tageslauf</h3>
+            <p data-i18n="r5-p">Räumtouren mit dem orangen Winterdienst-Schneepflug bei Schneefall, Straßenbeleuchtung und Weihnachtslichtern im Dezember.</p>
+          </li>
+          <li class="reveal">
+            <h3 data-i18n="r6-t">100 % lokale WebGL-2-Technik</h3>
+            <p data-i18n="r6-p">WASD-Steuerung, Mausblick, drei Kameraperspektiven (Außenansicht, Augenhöhe, Schulter), Ortsansicht von oben und 24,7 km Überlandfahrt — komplett offline ohne Server.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="galerie" aria-labelledby="gal-title">
+      <div class="wrap">
+        <p class="kicker reveal" data-i18n="gal-kicker">Galerie · Version 31</p>
+        <h2 class="reveal" id="gal-title" data-i18n="gal-title">Ein Rundgang durch Admont &amp; Hall.</h2>
+        <p class="copy reveal" data-i18n="gal-copy">Alle 10 Aufnahmen stammen direkt aus dem laufenden Spiel in Chromium (Version 31, Benutzeroberfläche ausgeblendet). Klicke auf ein Bild für die Vollansicht.</p>
+
+        <div class="gallery">
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="0" aria-label="Bild 01 vergrößern">
+              <img src="assets/screenshots/01-traube-und-kirchturm.jpg" alt="Hotel Café die Traube und Kirchturm Admont" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">01</span><span data-i18n="s01">Hotel Café die Traube &amp; Kirchturm Admont</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="1" aria-label="Bild 02 vergrößern">
+              <img src="assets/screenshots/02-im-gastgarten.jpg" alt="Im Gastgarten der Traube in Admont" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">02</span><span data-i18n="s02">Im Gastgarten der Traube mit Blick auf Rathaus &amp; Park Gesäuse</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="2" aria-label="Bild 03 vergrößern">
+              <img src="assets/screenshots/03-stiftskirche-admont.jpg" alt="Stiftskirche Admont Doppelturmfront" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">03</span><span data-i18n="s03">Stiftskirche Admont — Doppelturmfront</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="3" aria-label="Bild 04 vergrößern">
+              <img src="assets/screenshots/04-stift-und-ennstal.jpg" alt="Stift Admont und Ennstal-Panorama" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">04</span><span data-i18n="s04">Stift Admont &amp; Ennstal-Panorama</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="4" aria-label="Bild 05 vergrößern">
+              <img src="assets/screenshots/05-ennsbruecke.jpg" alt="Ennsbrücke mit Blick ins Gesäuse" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">05</span><span data-i18n="s05">Ennsbrücke mit Blick Richtung Gesäuse</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="5" aria-label="Bild 06 vergrößern">
+              <img src="assets/screenshots/06-hall-473.jpg" alt="Einkaufen in Hall 473 bei NKD und Friseur" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">06</span><span data-i18n="s06">Einkaufen in Hall 473 — NKD &amp; Friseur</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="6" aria-label="Bild 07 vergrößern">
+              <img src="assets/screenshots/07-advent-am-stift.jpg" alt="Advent und Weihnachtsbeleuchtung am Stift Admont" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">07</span><span data-i18n="s07">Advent &amp; Lichtprojektion am Stift Admont</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="7" aria-label="Bild 08 vergrößern">
+              <img src="assets/screenshots/08-feuerwehr-hall.jpg" alt="Rüsthaus Feuerwehr Hall" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">08</span><span data-i18n="s08">Rüsthaus Feuerwehr Hall mit Hallentoren</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="8" aria-label="Bild 09 vergrößern">
+              <img src="assets/screenshots/09-schloss-roethelstein.jpg" alt="Schloss Röthelstein im Herbst" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">09</span><span data-i18n="s09">Schloss Röthelstein im Herbst</span></figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <button type="button" data-shot-index="9" aria-label="Bild 10 vergrößern">
+              <img src="assets/screenshots/10-winterdienst.jpg" alt="Winterdienst mit Schneepflug bei Nacht in Admont" loading="lazy" width="1600" height="900">
+            </button>
+            <figcaption><span class="shot-num">10</span><span data-i18n="s10">Winterdienst bei Nacht in Admont</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="quellen" aria-labelledby="cred-title">
+      <div class="wrap">
+        <p class="kicker reveal" data-i18n="cred-kicker">Geodaten &amp; Bildquellen</p>
+        <h2 class="reveal" id="cred-title" data-i18n="cred-title">Offene Daten &amp; Nachweise.</h2>
+
+        <div class="callout reveal">
+          <p data-i18n="cred-note-1">Die Aufnahmen zeigen das laufende Spiel in Chromium. Die Benutzeroberfläche ist ausgeblendet. Gebäude, Gelände und Personen sind Darstellungen im Spiel. Einzelne Details sind angenähert.</p>
+          <p data-i18n="cred-note-2">„Mein Ennstal“ · Szenen aus der Spielwelt · Bearbeitete Geodaten © OpenStreetMap-Mitwirkende (ODbL 1.0), © basemap.at, Land Steiermark, BEV und Agrarmarkt Austria (CC BY 4.0). Gelände u. a. aus Mapzen Terrain Tiles.</p>
+        </div>
+
+        <ul class="credits-list reveal">
+          <li>
+            <strong data-i18n="c1-t">OpenStreetMap-Mitwirkende</strong>
+            <span data-i18n="c1-p">Bearbeitete Karten- &amp; Straßendaten (ODbL 1.0)</span> ·
+            <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">openstreetmap.org/copyright</a>
+          </li>
+          <li>
+            <strong data-i18n="c2-t">basemap.at</strong>
+            <span data-i18n="c2-p">Orthofotos und Kartengrundlage (CC BY 4.0)</span> ·
+            <a href="https://basemap.at/orthofoto/" rel="noopener noreferrer" target="_blank">basemap.at/orthofoto</a> ·
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>
+          </li>
+          <li>
+            <strong data-i18n="c3-t">Land Steiermark</strong>
+            <span data-i18n="c3-p">Höhenmodelle ALS (OGD, CC BY 4.0)</span> ·
+            <a href="https://gis.stmk.gv.at/arcgis/services/OGD/ALS" rel="noopener noreferrer" target="_blank">gis.stmk.gv.at/…/OGD/ALS</a>
+          </li>
+          <li>
+            <strong data-i18n="c4-t">BEV — Bundesamt für Eich- und Vermessungswesen</strong>
+            <span data-i18n="c4-p">Kataster Österreich (CC BY 4.0)</span> ·
+            <a href="https://doi.org/10.48677/43963de0-b9b2-4376-87a2-01d8f41c8d4b" rel="noopener noreferrer" target="_blank">doi.org/10.48677/43963de0…</a>
+          </li>
+          <li>
+            <strong data-i18n="c5-t">Agrarmarkt Austria (AMA)</strong>
+            <span data-i18n="c5-p">INVEKOS Schläge Österreich 2026-1 (CC BY 4.0)</span> ·
+            <a href="https://www.data.gv.at/datasets/ec67236b-f5cd-4017-adc1-76918f2a4f9d" rel="noopener noreferrer" target="_blank">data.gv.at</a>
+          </li>
+          <li>
+            <strong data-i18n="c6-t">Mapzen Terrain Tiles</strong>
+            <span data-i18n="c6-p">DGM Österreich (offene Daten Österreichs, CC BY 3.0 AT), EU-DEM mit Copernicus-Daten (EU), ETOPO1 (NOAA), GMTED2010 &amp; SRTM (USGS)</span> ·
+            <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" rel="noopener noreferrer" target="_blank">attribution.md</a> ·
+            <a href="https://creativecommons.org/licenses/by/3.0/at/" rel="noopener noreferrer" target="_blank">CC BY 3.0 AT</a>
+          </li>
+          <li>
+            <strong data-i18n="c7-t">Poly Haven</strong>
+            <span data-i18n="c7-p">Materialien und Himmel</span> ·
+            <a href="https://polyhaven.com/license" rel="noopener noreferrer" target="_blank">polyhaven.com/license</a>
+          </li>
+          <li>
+            <strong data-i18n="c8-t">MakeHuman-Community</strong>
+            <span data-i18n="c8-p">Figurengrundlagen</span> ·
+            <a href="https://static.makehumancommunity.org/about/license.html" rel="noopener noreferrer" target="_blank">makehumancommunity.org</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-mark">MEIN <span class="brand-italic">ENNSTAL</span></p>
+        <p class="place" data-i18n="footer-place">Thomas Fröschl · Ennstal / Liezen, Österreich</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://x.com/Hugo_Stiglitz_7" rel="me noopener noreferrer" target="_blank">X @Hugo_Stiglitz_7</a></li>
+        <li><a href="https://hugostiglitz7.github.io/zeus/" rel="noopener noreferrer" target="_blank">ZEUS</a></li>
+        <li><a href="https://hugostiglitz7.github.io/atlas-site/" rel="noopener noreferrer" target="_blank">ATLAS</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <button class="lightbox-btn lightbox-close" id="lightbox-close" type="button" aria-label="Schließen">&times;</button>
+    <button class="lightbox-btn lightbox-prev" id="lightbox-prev" type="button" aria-label="Vorheriges Bild">&#8249;</button>
+    <button class="lightbox-btn lightbox-next" id="lightbox-next" type="button" aria-label="Nächstes Bild">&#8250;</button>
+    <div class="lightbox-box">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-cap"></span>
+        <span class="lightbox-count" id="lightbox-count"></span>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/site.js"></script>
+</body>
+</html>
